@@ -2,14 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "PowerMateUSB",
+    name: "PowerMateVolume",
     platforms: [
         .macOS(.v13),
     ],
     products: [
-        .library(name: "PowerMateDriver", targets: ["PowerMateDriver"]),
-        .executable(name: "PowerMateDemo", targets: ["PowerMateDemo"]),
-        .executable(name: "PowerMateAgent", targets: ["PowerMateAgent"]),
+        .executable(name: "PowerMateVolume", targets: ["PowerMateVolume"]),
     ],
     targets: [
         .target(
@@ -30,15 +28,14 @@ let package = Package(
             path: "Sources/PowerMateDriver"
         ),
         .executableTarget(
-            name: "PowerMateDemo",
-            dependencies: ["PowerMateDriver"],
-            path: "Sources/PowerMateDemo"
-        ),
-        .executableTarget(
-            name: "PowerMateAgent",
-            dependencies: ["PowerMateDriver"],
-            path: "Sources/PowerMateAgent",
-            linkerSettings: [.linkedFramework("CoreGraphics"), .linkedFramework("AppKit"), .linkedFramework("ApplicationServices"), .linkedFramework("CoreAudio")]
+            name: "PowerMateVolume",
+            dependencies: ["PowerMateDriver", "CAudioVolume"],
+            path: "Sources/PowerMateVolume",
+            linkerSettings: [
+                .linkedFramework("AppKit"),
+                .linkedFramework("CoreAudio"),
+                .linkedFramework("ServiceManagement"),
+            ]
         ),
     ]
 )

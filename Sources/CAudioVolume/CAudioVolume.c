@@ -43,7 +43,14 @@ static AudioDeviceID default_output_device(void) {
 }
 
 float caudio_get_volume(void) {
-    AudioDeviceID dev = default_output_device();
+    return caudio_get_device_volume(default_output_device());
+}
+
+void caudio_set_volume(float volume) {
+    caudio_set_device_volume(default_output_device(), volume);
+}
+
+float caudio_get_device_volume(unsigned int dev) {
     if (!dev) return -1.f;
     AudioObjectPropertyAddress addr = { kVMVL, kAudioObjectPropertyScopeOutput, kAudioObjectPropertyElementMain };
     Float32 vol = 0.f;
@@ -52,8 +59,7 @@ float caudio_get_volume(void) {
         ? (float)vol : -1.f;
 }
 
-void caudio_set_volume(float volume) {
-    AudioDeviceID dev = default_output_device();
+void caudio_set_device_volume(unsigned int dev, float volume) {
     if (!dev) return;
     AudioObjectPropertyAddress addr = { kVMVL, kAudioObjectPropertyScopeOutput, kAudioObjectPropertyElementMain };
     Float32 vol = volume < 0.f ? 0.f : volume > 1.f ? 1.f : (Float32)volume;
