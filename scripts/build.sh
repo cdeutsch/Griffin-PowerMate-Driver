@@ -35,7 +35,9 @@ lipo -info "$BIN"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
 cp "$BIN" "$APP/Contents/MacOS/PowerMateVolume"
+mkdir -p "$APP/Contents/Resources"
 cp scripts/Info.plist "$APP/Contents/Info.plist"
+cp scripts/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
 if [ -n "$IDENTITY" ]; then
   echo "Signing with: $IDENTITY"

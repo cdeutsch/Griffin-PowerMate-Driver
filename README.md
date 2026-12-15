@@ -84,6 +84,8 @@ The app-specific password lives in your login keychain, so there is no secret in
 - **Outputs without a mute control** (some HDMI and USB devices): pressing the knob saves the volume and sets it to 0, and pressing again restores it.
 - **Volume level:** set through the same "virtual main volume" the keyboard volume keys use. Its CoreAudio function is no longer in Apple's public headers, so `CAudioVolume.c` declares it by hand.
 
+- **Icon:** drawn in code by `scripts/make-icon.swift` (an original drawing, not Griffin's artwork). After changing it, run `scripts/make-icon.sh` to regenerate the committed `scripts/AppIcon.icns`.
+
 ## License
 
 MIT. See [LICENSE](LICENSE). Original driver and LED code by James Lockman.
