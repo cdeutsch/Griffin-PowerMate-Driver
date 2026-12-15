@@ -82,7 +82,7 @@ The app-specific password lives in your login keychain, so there is no secret in
 
 - **Sleep:** the app releases the PowerMate while the display sleeps and takes it back on wake. Upstream found that holding it open during display sleep makes the PowerMate keep waking the Mac.
 - **Outputs without a mute control** (some HDMI and USB devices): pressing the knob saves the volume and sets it to 0, and pressing again restores it.
-- **Volume level:** set through the same "virtual main volume" the keyboard volume keys use. Its CoreAudio function is no longer in Apple's public headers, so `CAudioVolume.c` declares it by hand.
+- **Volume level:** set through the "virtual main volume" the keyboard volume keys use when the device offers it. Its CoreAudio function is no longer in Apple's public headers, so `CAudioVolume.c` declares it by hand. Many devices, including MacBook Pro speakers on macOS 15 and later, no longer offer it, so the app falls back to the device's main volume control, then to its left and right channel controls.
 
 - **Icon:** drawn in code by `scripts/make-icon.swift` (an original drawing, not Griffin's artwork). After changing it, run `scripts/make-icon.sh` to regenerate the committed `scripts/AppIcon.icns`.
 
